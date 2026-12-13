@@ -59,7 +59,12 @@ BarWidget {
     return d !== undefined && d !== null ? Number(d) : 2
   }
 
-  implicitWidth: row.implicitWidth
+  // On a left or right bar the figure has no room across the bar's thickness,
+  // so the widget is the glyph alone, the way the shell's own battery drops
+  // its percentage and the media widget its title; the figure stays in the
+  // tooltip. BarWidget lifts vertical and barSize off the host, and
+  // BarIconButton already spans the thickness and one icon slot along it.
+  implicitWidth: vertical ? barSize : row.implicitWidth
   implicitHeight: button.implicitHeight
 
   function toggleApp() {
@@ -134,7 +139,7 @@ BarWidget {
 
     Text {
       anchors.verticalCenter: parent.verticalCenter
-      visible: root.running && root.figure !== ""
+      visible: !root.vertical && root.running && root.figure !== ""
       text: root.figure
       color: root.foreground
       font.family: bar ? bar.fontFamily : Style.font.family
