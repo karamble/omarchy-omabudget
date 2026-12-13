@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../i18n"
 import "../components"
@@ -15,11 +16,11 @@ Item {
     || (sheet.item ? sheet.item.formFocused === true : false)
     || confirm.opened
 
-  readonly property color fg: app ? app.foreground : Color.foreground
-  readonly property color dim: app ? app.dim : Color.foreground
-  readonly property color dimmer: app ? app.dimmer : Color.foreground
+  readonly property color fg: app ? app.foreground : Commons.Color.foreground
+  readonly property color dim: app ? app.dim : Commons.Color.foreground
+  readonly property color dimmer: app ? app.dimmer : Commons.Color.foreground
   readonly property color border: app ? app.cardBorder : Style.normalBorderColor
-  readonly property color accent: app ? app.accent : Color.accent
+  readonly property color accent: app ? app.accent : Commons.Color.accent
   readonly property string ff: app ? app.fontFamily : Style.font.family
   readonly property int colourMs: app ? app.colourMs : 120
   readonly property int moveMs: app ? app.moveMs : 140
@@ -518,7 +519,7 @@ Item {
     // Cancel is what Enter lands on. The dialog defaults to preselecting
     // Confirm, which on a destructive prompt means a stray Enter destroys.
     selectedIndex: 0
-    selectedText: view.app ? view.app.urgent : Color.urgent
+    selectedText: view.app ? view.app.urgent : Commons.Color.urgent
     fontFamily: view.ff
     onConfirmed: {
       if (confirm.account) view.app.run(["remove-account", String(confirm.account.id)], "removed " + confirm.account.name)

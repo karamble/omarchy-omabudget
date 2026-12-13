@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "i18n"
 
@@ -19,7 +20,7 @@ BarWidget {
   readonly property int refreshSec: Math.max(5, Number(setting("refreshSec", 30)))
   readonly property bool blurAmounts: setting("blurAmounts", false) === true
 
-  readonly property color foreground: bar ? bar.barForeground : Color.foreground
+  readonly property color foreground: bar ? bar.barForeground : Commons.Color.foreground
   readonly property bool built: !!service && service.built === true
   readonly property bool running: !!service && service.running === true
 

@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../charts"
 import "../i18n"
@@ -74,17 +75,17 @@ Item {
     ? view.monthName(budget.period).toUpperCase() + " " + String(budget.period).slice(0, 4) : ""
 
   // ---- theme
-  readonly property color fg: app ? app.foreground : Color.foreground
-  readonly property color dim: app ? app.dim : Color.foreground
-  readonly property color dimmer: app ? app.dimmer : Color.foreground
+  readonly property color fg: app ? app.foreground : Commons.Color.foreground
+  readonly property color dim: app ? app.dim : Commons.Color.foreground
+  readonly property color dimmer: app ? app.dimmer : Commons.Color.foreground
   readonly property color border: app ? app.cardBorder : Style.normalBorderColor
-  readonly property color accent: app ? app.accent : Color.accent
-  readonly property color income: app ? app.income : Color.accent
-  readonly property color expense: app ? app.expense : Color.urgent
-  readonly property color net: app ? app.net : Color.foreground
-  readonly property color onBudget: app ? app.onBudget : Color.accent
-  readonly property color nearLimit: app ? app.nearLimit : Color.urgent
-  readonly property color overLimit: app ? app.overLimit : Color.urgent
+  readonly property color accent: app ? app.accent : Commons.Color.accent
+  readonly property color income: app ? app.income : Commons.Color.accent
+  readonly property color expense: app ? app.expense : Commons.Color.urgent
+  readonly property color net: app ? app.net : Commons.Color.foreground
+  readonly property color onBudget: app ? app.onBudget : Commons.Color.accent
+  readonly property color nearLimit: app ? app.nearLimit : Commons.Color.urgent
+  readonly property color overLimit: app ? app.overLimit : Commons.Color.urgent
   // The app names the house timings; the fallbacks keep this view honest if
   // it is ever built before its app arrives.
   readonly property int quickMs: app ? app.quickMs : 60
@@ -785,9 +786,9 @@ Item {
               y: Style.space(4)
               z: 5
               radius: Style.cornerRadius
-              color: Color.popups.background
+              color: Commons.Color.popups.background
               border.width: Style.normalBorderWidth
-              border.color: Color.popups.border
+              border.color: Commons.Color.popups.border
               Column {
                 id: readoutCol
                 anchors.centerIn: parent

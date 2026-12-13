@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // A bordered card with a small-caps title above its content. Settings and
@@ -16,7 +17,7 @@ Rectangle {
   property string title: ""
   property real pad: Style.space(16)
 
-  readonly property color dimmer: app ? app.dimmer : Color.foreground
+  readonly property color dimmer: app ? app.dimmer : Commons.Color.foreground
   readonly property string ff: app ? app.fontFamily : Style.font.family
   readonly property real titleHeight: Style.font.caption + Style.space(8)
 

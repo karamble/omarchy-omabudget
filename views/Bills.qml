@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../i18n"
 
@@ -12,11 +13,11 @@ Item {
     (editor.item ? editor.item.formFocused === true : false)
     || postDate.activeFocus || postAmount.activeFocus || confirm.opened
 
-  readonly property color fg: app ? app.foreground : Color.foreground
-  readonly property color dim: app ? app.dim : Color.foreground
-  readonly property color dimmer: app ? app.dimmer : Color.foreground
+  readonly property color fg: app ? app.foreground : Commons.Color.foreground
+  readonly property color dim: app ? app.dim : Commons.Color.foreground
+  readonly property color dimmer: app ? app.dimmer : Commons.Color.foreground
   readonly property color border: app ? app.cardBorder : Style.normalBorderColor
-  readonly property color accent: app ? app.accent : Color.accent
+  readonly property color accent: app ? app.accent : Commons.Color.accent
   readonly property string ff: app ? app.fontFamily : Style.font.family
 
   property var due: []
@@ -467,9 +468,9 @@ Item {
     width: Math.min(parent.width, Style.space(420))
     height: postCol.implicitHeight + Style.space(32)
     radius: Style.cornerRadius
-    color: Color.popups.background
+    color: Commons.Color.popups.background
     border.width: Style.normalBorderWidth
-    border.color: Color.popups.border
+    border.color: Commons.Color.popups.border
     z: 10
 
     Column {
@@ -557,7 +558,7 @@ Item {
     // Cancel is what Enter lands on. The dialog defaults to preselecting
     // Confirm, which on a destructive prompt means a stray Enter destroys.
     selectedIndex: 0
-    selectedText: view.app ? view.app.urgent : Color.urgent
+    selectedText: view.app ? view.app.urgent : Commons.Color.urgent
     fontFamily: view.ff
     onConfirmed: {
       if (confirm.rule) view.app.run(["bill", "remove", String(confirm.rule.id)], "removed " + confirm.rule.name)

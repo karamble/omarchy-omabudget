@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // One verb on a row, shown when the pointer is on it. The keys do the same
@@ -16,12 +17,12 @@ Rectangle {
   property string hint: ""
   // The colour the glyph takes under the pointer. Destructive verbs pass the
   // expense colour so they do not read like the rest.
-  property color tint: app ? app.accent : Color.accent
+  property color tint: app ? app.accent : Commons.Color.accent
   property real size: Style.space(28)
 
   signal triggered()
 
-  readonly property color dimmer: app ? app.dimmer : Color.foreground
+  readonly property color dimmer: app ? app.dimmer : Commons.Color.foreground
   readonly property string ff: app ? app.fontFamily : Style.font.family
   readonly property int colourMs: app ? app.colourMs : 120
 

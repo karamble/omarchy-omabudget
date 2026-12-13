@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../i18n"
 
@@ -15,10 +16,10 @@ Overlay {
 
   signal closed()
 
-  readonly property color fg: app ? app.foreground : Color.foreground
-  readonly property color dim: app ? app.dim : Color.foreground
-  readonly property color dimmer: app ? app.dimmer : Color.foreground
-  readonly property color accent: app ? app.accent : Color.accent
+  readonly property color fg: app ? app.foreground : Commons.Color.foreground
+  readonly property color dim: app ? app.dim : Commons.Color.foreground
+  readonly property color dimmer: app ? app.dimmer : Commons.Color.foreground
+  readonly property color accent: app ? app.accent : Commons.Color.accent
   readonly property color edge: app ? app.cardBorder : Style.normalBorderColor
   readonly property string ff: app ? app.fontFamily : Style.font.family
 
