@@ -10,6 +10,13 @@ import (
 	"time"
 )
 
+// The programs alerts start, named absolutely so a directory early on PATH
+// cannot stand in for them.
+const (
+	herdrPath      = "/usr/bin/herdr"
+	notifySendPath = "/usr/bin/notify-send"
+)
+
 // Delivery targets that are not a herdr pane or agent name.
 const (
 	// TargetYou raises a desktop notification instead of waking an agent.
@@ -45,7 +52,7 @@ func Agents(ctx context.Context) ([]Agent, error) {
 	ctx, cancel := context.WithTimeout(ctx, herdrTimeout)
 	defer cancel()
 
-	out, err := exec.CommandContext(ctx, "herdr", "agent", "list").Output()
+	out, err := exec.CommandContext(ctx, herdrPath, "agent", "list").Output()
 	if err != nil {
 		return nil, fmt.Errorf("herdr agent list: %w", err)
 	}
@@ -143,7 +150,7 @@ func deliverHerdr(ctx context.Context, target, text string) error {
 
 	for {
 		attempt, cancel := context.WithTimeout(ctx, herdrTimeout)
-		cmd := exec.CommandContext(attempt, "herdr", "agent", "prompt", target, text)
+		cmd := exec.CommandContext(attempt, herdrPath, "agent", "prompt", target, text)
 		out, err := cmd.CombinedOutput()
 		cancel()
 

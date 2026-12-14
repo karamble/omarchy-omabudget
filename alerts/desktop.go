@@ -13,7 +13,7 @@ func Desktop(urgency, title, body string) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
-	cmd := exec.CommandContext(ctx, "notify-send",
+	cmd := exec.CommandContext(ctx, notifySendPath,
 		"--app-name=sitesentinel",
 		"--urgency="+urgency,
 		title, body,
