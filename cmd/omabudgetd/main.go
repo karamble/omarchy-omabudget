@@ -21,6 +21,7 @@ import (
 	"github.com/karamble/omarchy-omabudget/config"
 	"github.com/karamble/omarchy-omabudget/db"
 	"github.com/karamble/omarchy-omabudget/domain"
+	"github.com/karamble/omarchy-omabudget/peer"
 	"github.com/karamble/omarchy-omabudget/store"
 )
 
@@ -44,6 +45,11 @@ func run() error {
 	if *showVer {
 		fmt.Println("omabudgetd", version)
 		return nil
+	}
+	// Plain http with a bearer token is only sound on this machine, so an
+	// address off it is refused rather than served.
+	if err := peer.RequireLoopback(*addr); err != nil {
+		return fmt.Errorf("refusing to listen: %w", err)
 	}
 
 	level := slog.LevelInfo

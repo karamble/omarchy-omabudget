@@ -218,6 +218,17 @@ the database.
 There is no systemd unit. The daemon is a child of the shell through the
 plugin's service entry point, so disabling or removing the plugin stops it.
 
+## The daemon and its token
+
+The app, the bar and the `omabudget` commands reach the daemon over plain http
+on loopback, with the token from `config.json`. Before the token is sent, the
+helper looks up the listening end of that very connection in the kernel's
+socket table (`/proc/net/tcp`) and sends nothing unless it belongs to you. The
+daemon having started is not taken as proof of anything: until its listener is
+up the connection fails, and a program holding the port in the meantime gets a
+closed connection, not the token. The daemon refuses to listen anywhere but
+loopback, and the helper refuses to connect anywhere else.
+
 ## Agents over MCP
 
 OMABUDGET can serve MCP on loopback behind a bearer token, so an agent you

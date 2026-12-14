@@ -1,5 +1,8 @@
 // Package client talks to the daemon over loopback with the bearer token from
-// the config, on behalf of the CLI and the panel.
+// the config, on behalf of the CLI and the panel. The token goes only to a
+// listener the kernel says belongs to the user running this process, so a
+// daemon that has started but not yet bound its port cannot be stood in for;
+// see package peer.
 package client
 
 import (
@@ -15,6 +18,7 @@ import (
 	"time"
 
 	"github.com/karamble/omarchy-omabudget/config"
+	"github.com/karamble/omarchy-omabudget/peer"
 )
 
 type Client struct {
@@ -34,12 +38,7 @@ func New(addr, configPath string) (*Client, error) {
 	return &Client{
 		Addr:  addr,
 		Token: cfg.APIToken,
-		HTTP: &http.Client{
-			Timeout: 30 * time.Second,
-			// Loopback is exempt from proxying anyway; stating it keeps the
-			// property from depending on that.
-			Transport: &http.Transport{Proxy: nil},
-		},
+		HTTP:  peer.Client(30 * time.Second),
 	}, nil
 }
 
@@ -53,8 +52,8 @@ func (c *Client) Do(ctx context.Context, method, path string, body, out any) err
 		reader = bytes.NewReader(raw)
 	}
 
-	url := "http://" + strings.TrimPrefix(c.Addr, "http://") + path
-	req, err := http.NewRequestWithContext(ctx, method, url, reader)
+	target := "http://" + strings.TrimPrefix(c.Addr, "http://") + path
+	req, err := http.NewRequestWithContext(ctx, method, target, reader)
 	if err != nil {
 		return err
 	}
@@ -65,6 +64,9 @@ func (c *Client) Do(ctx context.Context, method, path string, body, out any) err
 
 	resp, err := c.HTTP.Do(req)
 	if err != nil {
+		if peer.Refused(err) {
+			return fmt.Errorf("not talking to %s: %w", c.Addr, peer.Reason(err))
+		}
 		return fmt.Errorf("the daemon is not answering on %s: %w", c.Addr, err)
 	}
 	defer resp.Body.Close()

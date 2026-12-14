@@ -241,11 +241,13 @@ var outbound = map[string][]string{
 }
 
 // outboundFiles are the only files that may use them: the CLI's client,
-// which talks to the loopback daemon, the rate fetch, which runs only when
-// a person asks, and the server's constructor, which hands the fetch to the
-// one handler that calls it.
+// which talks to the loopback daemon, the dialer under it, which sends
+// nothing until the kernel confirms the listener is the user's own, the rate
+// fetch, which runs only when a person asks, and the server's constructor,
+// which hands the fetch to the one handler that calls it.
 var outboundFiles = []string{
 	"client/client.go",
+	"peer/http.go",
 	"feed/fetch.go",
 	"api/server.go",
 }
